@@ -1,0 +1,5 @@
+* text=auto
+
+MaterialCurso/Lecturas/PoliticasControles/temario_seguridad_informatica_empleados_renfe.pdf filter=lfs diff=lfs merge=lfs -text
+MaterialCurso/Lecturas/DesarrolloSeguroPentesting/unidad_desarrollo_seguro_auditoria.pdf filter=lfs diff=lfs merge=lfs -text
+MaterialCurso/ClasesGrabadas/Grabaciones/*.mp4 filter=lfs diff=lfs merge=lfs -text

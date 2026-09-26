@@ -1,0 +1,21 @@
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Office & Document Locks
+~$*
+*.tmp
+*.bak
+
+# Python & Runtime Caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# IDEs & Local Workspace
+.idea/
+.vscode/
+.agents/
