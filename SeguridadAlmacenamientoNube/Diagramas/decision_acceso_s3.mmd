@@ -1,0 +1,23 @@
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "17px", "primaryColor": "#DDF5EA", "primaryTextColor": "#17261F", "primaryBorderColor": "#067A52", "secondaryColor": "#E3F2FB", "secondaryTextColor": "#17261F", "secondaryBorderColor": "#1F6FA0", "tertiaryColor": "#F2F7F4", "tertiaryTextColor": "#17261F", "tertiaryBorderColor": "#D5E3DC", "lineColor": "#5B6B63", "textColor": "#17261F", "mainBkg": "#DDF5EA", "nodeBorder": "#067A52", "clusterBkg": "#F7FAF8", "clusterBorder": "#D5E3DC", "edgeLabelBackground": "#FFFFFF", "actorBkg": "#067A52", "actorBorder": "#0B3D2B", "actorTextColor": "#FFFFFF", "actorLineColor": "#5B6B63", "signalColor": "#17261F", "signalTextColor": "#17261F", "labelBoxBkgColor": "#0B3D2B", "labelBoxBorderColor": "#0B3D2B", "labelTextColor": "#FFFFFF", "loopTextColor": "#0B3D2B", "noteBkgColor": "#FDF4DD", "noteBorderColor": "#C98D12", "noteTextColor": "#17261F", "activationBkgColor": "#DDF5EA", "activationBorderColor": "#067A52", "attributeBackgroundColorOdd": "#FFFFFF", "attributeBackgroundColorEven": "#F2F7F4"}, "flowchart": {"wrappingWidth": 330}}}%%
+flowchart TB
+  P["Petición sin credenciales<br/>GET /prueba.txt"]:::store
+  Q1{"¿La política del bucket permite<br/>s3:GetObject a Principal *?"}:::device
+  D0["403 Access Denied<br/>nadie concedió el permiso:<br/>denegación por defecto"]:::dark
+  Q2{"¿Limita el acceso a un origen fijo?<br/>aws:SourceIp, cuenta o VPC"}:::device
+  C["Política no pública<br/>IsPublic: false<br/>200 solo desde ese origen,<br/>403 para el resto"]:::platform
+  Q3{"¿Bloqueo de acceso público<br/>activo en la cuenta o en el bucket?"}:::device
+  D1["403 Access Denied<br/>BlockPublicPolicy rechaza la política<br/>y RestrictPublicBuckets la ignora"]:::dark
+  OK["200 OK<br/>el archivo se entrega<br/>a cualquiera en Internet"]:::alert
+  P --> Q1
+  Q1 -->|No| D0
+  Q1 -->|Sí| Q2
+  Q2 -->|Sí| C
+  Q2 -->|No| Q3
+  Q3 -->|Sí| D1
+  Q3 -->|No| OK
+  classDef core fill:#DDF5EA,stroke:#067A52,color:#17261F
+  classDef platform fill:#E3F2FB,stroke:#1F6FA0,color:#17261F
+  classDef store fill:#F2F7F4,stroke:#5B6B63,color:#17261F
+  classDef device fill:#FDF4DD,stroke:#C98D12,color:#17261F
+  classDef alert fill:#FBE4E4,stroke:#B83232,color:#17261F
+  classDef dark fill:#0B3D2B,stroke:#06281C,color:#FFFFFF
