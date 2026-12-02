@@ -1,0 +1,17 @@
+=== PRÁCTICA ADICIONAL. Auditoría con la política del paso 6 todavía aplicada ===
+AWS, región us-east-1 (2026-12-02 00:03:54 -0500)
+# Bucket de contraste, con versionado y sin política:
+$ aws s3api create-bucket --bucket xxxxxxxx-lab7-bucket-202612020003-control --output json
+{
+    "Location": "/xxxxxxxx-lab7-bucket-202612020003-control",
+    "BucketArn": "arn:aws:s3:::xxxxxxxx-lab7-bucket-202612020003-control"
+}
+$ aws s3api put-bucket-tagging --bucket xxxxxxxx-lab7-bucket-202612020003-control --tagging TagSet=[{Key=Proposito,Value=laboratorio-academico},{Key=Expira,Value=mismo-dia}]
+$ aws s3api put-bucket-versioning --bucket xxxxxxxx-lab7-bucket-202612020003-control --versioning-configuration Status=Enabled
+$ bash auditar_buckets.sh xxxxxxxx-lab7-bucket-202612020003 xxxxxxxx-lab7-bucket-202612020003-control
+=== AUDITORÍA DE ACCESO PÚBLICO EN BUCKETS S3 ===
+BUCKET                                     BLOQUEO  POLÍTICA  CIFRADO  VERSIONADO VEREDICTO
+xxxxxxxx-lab7-bucket-202612020003          4 de 4   privada   AES256   no         [BAJA] revisar: Principal * condicionado; sin versionado
+xxxxxxxx-lab7-bucket-202612020003-control  4 de 4   ninguna   AES256   activo     OK protegido
+Buckets revisados: 2. Expuestos: 0. Con advertencias: 1.
+Código de salida: 1

@@ -1,0 +1,21 @@
+=== PASOS 4 y 5. Política PublicReadGetObject de la guía, con el bloqueo activo ===
+AWS, región us-east-1 (2026-12-02 00:03:46 -0500)
+# El bloqueo de acceso público se mantiene. Se aplica la política de la guía tal cual:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadGetObject",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::xxxxxxxx-lab7-bucket-202612020003/*"
+    }
+  ]
+}
+$ aws s3api put-bucket-policy --bucket xxxxxxxx-lab7-bucket-202612020003 --policy file://_tmp_practica/politica_publica.json
+An error occurred (AccessDenied) when calling the PutBucketPolicy operation: User: arn:aws:iam::<cuenta>:user/<usuario-iam> is not authorized to perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::xxxxxxxx-lab7-bucket-202612020003" because public policies are prevented by the BlockPublicPolicy setting in S3 Block Public Access.
+$ curl -i "https://xxxxxxxx-lab7-bucket-202612020003.s3.us-east-1.amazonaws.com/prueba.txt"    (sin credenciales)
+HTTP/1.1 403 Forbidden
+Content-Type: application/xml
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>

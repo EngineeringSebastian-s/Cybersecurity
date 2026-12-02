@@ -1,0 +1,21 @@
+=== LIMPIEZA. Borrar todas las versiones y los dos buckets ===
+AWS, región us-east-1 (2026-12-02 00:05:09 -0500)
+$ aws s3api delete-object --bucket xxxxxxxx-lab7-bucket-202612020003 --key privado/clientes.txt --version-id null
+$ aws s3api delete-object --bucket xxxxxxxx-lab7-bucket-202612020003 --key prueba.txt --version-id 00La_sZghSQhWatZahxl5o53xBvCy3gr
+$ aws s3api delete-object --bucket xxxxxxxx-lab7-bucket-202612020003 --key prueba.txt --version-id tRYXw9_dfwpOnoRpOUwqxFmC2f2ifTG3
+$ aws s3api delete-object --bucket xxxxxxxx-lab7-bucket-202612020003 --key prueba.txt --version-id null
+$ aws s3api delete-object --bucket xxxxxxxx-lab7-bucket-202612020003 --key publico/aviso.txt --version-id null
+$ aws s3api delete-object --bucket xxxxxxxx-lab7-bucket-202612020003 --key prueba.txt --version-id VPB3BFgik89DVpOFIO7WQyn2qAgC.t07
+$ aws s3api delete-bucket --bucket xxxxxxxx-lab7-bucket-202612020003
+$ aws s3api head-bucket --bucket xxxxxxxx-lab7-bucket-202612020003
+{
+    "BucketArn": "arn:aws:s3:::xxxxxxxx-lab7-bucket-202612020003",
+    "BucketRegion": "us-east-1",
+    "AccessPointAlias": false
+}
+$ aws s3api delete-bucket --bucket xxxxxxxx-lab7-bucket-202612020003-control
+$ aws s3api head-bucket --bucket xxxxxxxx-lab7-bucket-202612020003-control
+An error occurred (404) when calling the HeadBucket operation: Not Found
+# Segunda comprobación (2026-12-02 00:06:50 -0500): S3 tarda unos segundos en propagar el borrado del bucket.
+$ aws s3api head-bucket --bucket xxxxxxxx-lab7-bucket-202612020003
+An error occurred (404) when calling the HeadBucket operation: Not Found

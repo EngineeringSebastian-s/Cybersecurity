@@ -1,0 +1,19 @@
+=== PRÁCTICA ADICIONAL. Compartir un archivo privado con una dirección prefirmada que vence ===
+AWS, región us-east-1 (2026-12-02 00:04:30 -0500)
+# Sin política en el bucket, el archivo privado no se puede leer sin credenciales:
+$ curl -i "https://xxxxxxxx-lab7-bucket-202612020003.s3.us-east-1.amazonaws.com/privado/clientes.txt"    (sin credenciales)
+HTTP/1.1 403 Forbidden
+Content-Type: application/xml
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>
+$ aws s3 presign s3://xxxxxxxx-lab7-bucket-202612020003/privado/clientes.txt --expires-in 15
+https://xxxxxxxx-lab7-bucket-202612020003.s3.amazonaws.com/privado/clientes.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=...&X-Amz-Date=20261202T050431Z&X-Amz-Expires=15&X-Amz-SignedHeaders=host&X-Amz-Signature=...
+# Recién generada:
+$ curl -i "<dirección prefirmada>"
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Listado ficticio de clientes para la práctica.
+# 20 s después de generarla (vence a los 15 s):
+$ curl -i "<dirección prefirmada>"
+HTTP/1.1 403 Forbidden
+Content-Type: application/xml
+<Error><Code>AccessDenied</Code><Message>Request has expired</Message><X-Amz-Expires>15</X-Amz-Expires><Expires>2026-12-02T05:04:46Z</Expires><ServerTime>2026-12-02T05:04:52Z</ServerTime></Error>

@@ -1,0 +1,25 @@
+=== PASO 6. Validar la lectura anónima con la política limitada a una IP ===
+AWS, región us-east-1 (2026-12-02 00:03:48 -0500)
+# Misma política, con la condición aws:SourceIp. Primero con la IP de otro equipo (203.0.113.10):
+      "Sid": "PublicReadGetObject",
+      "Resource": "arn:aws:s3:::xxxxxxxx-lab7-bucket-202612020003/*",
+      "Condition": { "IpAddress": { "aws:SourceIp": "203.0.113.10/32" } }
+$ aws s3api put-bucket-policy --bucket xxxxxxxx-lab7-bucket-202612020003 --policy file://_tmp_practica/politica_ajena.json
+$ curl -i "https://xxxxxxxx-lab7-bucket-202612020003.s3.us-east-1.amazonaws.com/prueba.txt"    (sin credenciales)
+HTTP/1.1 403 Forbidden
+Content-Type: application/xml
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>
+# Ahora con la IP pública de este equipo:
+      "Condition": { "IpAddress": { "aws:SourceIp": "38.x.x.x/32" } }
+$ aws s3api put-bucket-policy --bucket xxxxxxxx-lab7-bucket-202612020003 --policy file://_tmp_practica/politica_ip.json
+$ aws s3api get-bucket-policy-status --bucket xxxxxxxx-lab7-bucket-202612020003 --output json
+{
+    "PolicyStatus": {
+        "IsPublic": false
+    }
+}
+$ curl -i "https://xxxxxxxx-lab7-bucket-202612020003.s3.us-east-1.amazonaws.com/prueba.txt"    (sin credenciales)
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Este es un archivo público de laboratorio.
+No contiene información sensible.

@@ -1,0 +1,18 @@
+=== PASO 8. Corregir: borrar la política y comprobar el bloqueo ===
+AWS, región us-east-1 (2026-12-02 00:04:16 -0500)
+$ aws s3api delete-bucket-policy --bucket xxxxxxxx-lab7-bucket-202612020003
+$ aws s3api get-bucket-policy --bucket xxxxxxxx-lab7-bucket-202612020003
+An error occurred (NoSuchBucketPolicy) when calling the GetBucketPolicy operation: The bucket policy does not exist
+$ aws s3api get-public-access-block --bucket xxxxxxxx-lab7-bucket-202612020003 --output json
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+$ curl -i "https://xxxxxxxx-lab7-bucket-202612020003.s3.us-east-1.amazonaws.com/prueba.txt"    (sin credenciales)
+HTTP/1.1 403 Forbidden
+Content-Type: application/xml
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>

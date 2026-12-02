@@ -1,0 +1,6 @@
+=== PASO 2. Subir el archivo de prueba ===
+AWS, región us-east-1 (2026-12-02 00:03:42 -0500)
+$ aws s3 cp _tmp_practica/prueba.txt s3://xxxxxxxx-lab7-bucket-202612020003/prueba.txt --no-progress
+upload: _tmp_practica\prueba.txt to s3://xxxxxxxx-lab7-bucket-202612020003/prueba.txt
+$ aws s3 ls s3://xxxxxxxx-lab7-bucket-202612020003/
+2026-12-02 00:03:45         79 prueba.txt

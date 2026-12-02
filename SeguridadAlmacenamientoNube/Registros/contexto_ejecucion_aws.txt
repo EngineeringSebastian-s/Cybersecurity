@@ -1,0 +1,9 @@
+=== PASO 0. Identidad y región ===
+AWS, región us-east-1 (2026-12-02 00:03:32 -0500)
+$ aws sts get-caller-identity --output json
+{
+    "UserId": "<id-usuario>",
+    "Account": "<cuenta>",
+    "Arn": "arn:aws:iam::<cuenta>:user/<usuario-iam>"
+}
+# IP pública de este equipo: 38.x.x.x

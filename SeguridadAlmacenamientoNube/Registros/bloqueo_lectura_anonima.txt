@@ -1,0 +1,6 @@
+=== PASO 3. Abrir el archivo sin sesión: Access Denied ===
+AWS, región us-east-1 (2026-12-02 00:03:45 -0500)
+$ curl -i "https://xxxxxxxx-lab7-bucket-202612020003.s3.us-east-1.amazonaws.com/prueba.txt"    (sin credenciales)
+HTTP/1.1 403 Forbidden
+Content-Type: application/xml
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>

@@ -1,0 +1,9 @@
+=== PRÁCTICA ADICIONAL. Auditoría después de la corrección y del endurecimiento ===
+AWS, región us-east-1 (2026-12-02 00:04:52 -0500)
+$ bash auditar_buckets.sh xxxxxxxx-lab7-bucket-202612020003 xxxxxxxx-lab7-bucket-202612020003-control
+=== AUDITORÍA DE ACCESO PÚBLICO EN BUCKETS S3 ===
+BUCKET                                     BLOQUEO  POLÍTICA  CIFRADO  VERSIONADO VEREDICTO
+xxxxxxxx-lab7-bucket-202612020003          4 de 4   ninguna   AES256   activo     OK protegido
+xxxxxxxx-lab7-bucket-202612020003-control  4 de 4   ninguna   AES256   activo     OK protegido
+Buckets revisados: 2. Expuestos: 0. Con advertencias: 0.
+Código de salida: 0

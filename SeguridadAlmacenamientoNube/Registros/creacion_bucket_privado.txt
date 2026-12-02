@@ -1,0 +1,32 @@
+=== PASO 1. Crear el bucket ===
+AWS, región us-east-1 (2026-12-02 00:03:34 -0500)
+$ aws s3api create-bucket --bucket xxxxxxxx-lab7-bucket-202612020003 --output json
+{
+    "Location": "/xxxxxxxx-lab7-bucket-202612020003",
+    "BucketArn": "arn:aws:s3:::xxxxxxxx-lab7-bucket-202612020003"
+}
+$ aws s3api put-bucket-tagging --bucket xxxxxxxx-lab7-bucket-202612020003 --tagging TagSet=[{Key=Proposito,Value=laboratorio-academico},{Key=Expira,Value=mismo-dia}]
+# Configuración con la que nace el bucket, sin haber ajustado nada:
+$ aws s3api get-public-access-block --bucket xxxxxxxx-lab7-bucket-202612020003 --output json
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+$ aws s3api get-bucket-ownership-controls --bucket xxxxxxxx-lab7-bucket-202612020003 --output json
+{
+    "OwnershipControls": {
+        "Rules": [
+            {
+                "ObjectOwnership": "BucketOwnerEnforced"
+            }
+        ]
+    }
+}
+$ aws s3api get-bucket-encryption --bucket xxxxxxxx-lab7-bucket-202612020003 --output json --query ServerSideEncryptionConfiguration.Rules[0].ApplyServerSideEncryptionByDefault
+{
+    "SSEAlgorithm": "AES256"
+}

@@ -1,0 +1,45 @@
+=== PRÁCTICA ADICIONAL. Cifrado por defecto y versionado ===
+AWS, región us-east-1 (2026-12-02 00:04:32 -0500)
+$ aws s3api put-bucket-encryption --bucket xxxxxxxx-lab7-bucket-202612020003 --server-side-encryption-configuration {"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"},"BucketKeyEnabled":true}]}
+$ aws s3api get-bucket-encryption --bucket xxxxxxxx-lab7-bucket-202612020003 --output json
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+$ aws s3api put-bucket-versioning --bucket xxxxxxxx-lab7-bucket-202612020003 --versioning-configuration Status=Enabled
+$ aws s3api get-bucket-versioning --bucket xxxxxxxx-lab7-bucket-202612020003 --output json
+{
+    "Status": "Enabled"
+}
+# Prueba de integridad: se sobrescribe prueba.txt por error y después se borra.
+$ aws s3 cp _tmp_practica/prueba_v2.txt s3://xxxxxxxx-lab7-bucket-202612020003/prueba.txt --no-progress
+upload: _tmp_practica\prueba_v2.txt to s3://xxxxxxxx-lab7-bucket-202612020003/prueba.txt
+$ aws s3 rm s3://xxxxxxxx-lab7-bucket-202612020003/prueba.txt
+delete: s3://xxxxxxxx-lab7-bucket-202612020003/prueba.txt
+$ aws s3api list-object-versions --bucket xxxxxxxx-lab7-bucket-202612020003 --prefix prueba.txt --output table --query [Versions[].[VersionId,IsLatest,Size], DeleteMarkers[].[VersionId,IsLatest,'marca de borrado']][]
+-------------------------------------------------------------------
+|                       ListObjectVersions                        |
++-----------------------------------+--------+--------------------+
+|  tRYXw9_dfwpOnoRpOUwqxFmC2f2ifTG3 |  False |  32                |
+|  null                             |  False |  79                |
+|  VPB3BFgik89DVpOFIO7WQyn2qAgC.t07 |  True  |  marca de borrado  |
++-----------------------------------+--------+--------------------+
+# Recuperación: la versión original sigue guardada y se restaura como actual.
+$ aws s3api copy-object --bucket xxxxxxxx-lab7-bucket-202612020003 --key prueba.txt --copy-source xxxxxxxx-lab7-bucket-202612020003/prueba.txt?versionId=null --query CopyObjectResult.LastModified --output text
+2026-12-02T05:04:45.000Z
+$ aws s3 cp s3://xxxxxxxx-lab7-bucket-202612020003/prueba.txt -
+Este es un archivo público de laboratorio.
+No contiene información sensible.
