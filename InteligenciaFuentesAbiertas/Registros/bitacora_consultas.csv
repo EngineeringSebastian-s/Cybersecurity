@@ -1,0 +1,45 @@
+﻿fecha_hora;fase;herramienta;consulta;resultado;fuente
+2026-12-01 23:50;F1;Bitácora;Definición de objetivo, alcance, exclusiones e hipótesis;Plan registrado en Alcance definido;Clase 19 (transcripción)
+2026-12-01 23:5x;F2;Google;"""Simón Pulgarín"" soysimon";"Página de verificación anti-bots; no se resolvió";google.com
+2026-12-01 23:5x;F2;DuckDuckGo;"""soysimon"" -site:instagram.com -site:youtube.com";"Desafío anti-bots; no se resolvió";duckduckgo.com
+2026-12-01 23:54:06;F3;Sherlock 0.16.2;sherlock soysimon --timeout 20 --print-found --csv;43 coincidencias en 28 s;Registros/extracto_sherlock_alias.txt
+2026-12-01 23:54:34;F3;Maigret 0.6.7;maigret soysimon --timeout 20 -T -H;43 cuentas, 26 con datos extendidos;Registros/extracto_maigret_perfiles.txt
+2026-12-01 23:54:45;F2;Bing;"""Simón Pulgarín""";231 resultados: YouTube, Instagram, sitio, agencia, Fandom, 2 homónimos;Evidencias/bing_busqueda_nombre.png
+2026-12-01 23:54:53;F2;Bing;"""soysimon"" -site:instagram.com -site:youtube.com";Ruido (portales universitarios);Consulta descartada (ruido)
+2026-12-01 23:55:56;F2;Navegador;soysimon.com;Cursos, Hotmart, 2 correos, @imsimon;Evidencias/web_sitio_principal.png
+2026-12-01 23:56:25;F2;Navegador;matchmgmt.co/talento-simon-pulgarin;Ficha de talento, agente, enlaces erróneos;Evidencias/web_agencia_representacion.png
+2026-12-01 23:56:52;F3;Navegador;youtube.com/@SimonPulgarin (Acerca de);"Enlaces a Instagram, X y Facebook; 2011; 1,18 M";Evidencias/web_canal_youtube.png
+2026-12-01 23:57:20;F3;Navegador;tiktok.com/@soysimon;Otra persona, 8 seguidores (falso positivo);Evidencias/web_falso_positivo_tiktok.png
+2026-12-01 23:57:36;F3;Navegador;tiktok.com/@simonpulgarin;"1 M seguidores; enlace a dominio de la coautora";Verificacion cruzada TikTok
+2026-12-01 23:58:24;F5;theHarvester 5.0.0;-d soysimon.com -b 13 fuentes pasivas -l 200;47 hosts, 7 IP, 0 correos;Registros/enumeracion_theharvester.txt
+2026-12-01 23:58:25;F5;nslookup (1.1.1.1);A, AAAA, NS, MX, TXT, _dmarc, cursos, www;GoDaddy, Netlify, Webflow, SPF -all, DMARC p=none;Registros/dns_resolutor_cloudflare.txt
+2026-12-01 23:58;F5;crt.sh;%.soysimon.com (JSON);463 certificados, 44 nombres;Registros/transparencia_certificados_crtsh.json
+2026-12-01 23:59;F6;Wayback CDX;soysimon.com/* (URL únicas);57 URL de 2018 a 2025;Registros/historial_urls_wayback.json
+2026-12-01 23:59:33;F5;nslookup (1.1.1.1);44 nombres de crt.sh;5 resuelven;Registros/resolucion_subdominios_crtsh.txt
+2026-12-02 00:00:02;F2;Bing;site:soysimon.com;Ruido (exchange de criptomonedas);Consulta descartada (ruido)
+2026-12-02 00:00:35;F2;Brave;site:soysimon.com;Páginas del dominio y extracto antiguo de es.soysimon.com;Evidencias/brave_busqueda_dominio.png
+2026-12-02 00:00:58;F2;Brave;"""soysimon"" -site:instagram.com -site:youtube.com";"17 resultados; reventa en 4 sitios; soysimon.co";Evidencias/brave_alias_exclusiones.png
+2026-12-02 00:01:19;F2;Brave;"""Simón Pulgarín"" filetype:pdf";Documento oficial de un homónimo (cédula omitida);Evidencias/brave_documentos_pdf.png
+2026-12-02 00:02;F5;RDAP (Verisign);soysimon.com;GoDaddy, 2019-08-21 a 2027-08-21, 4 bloqueos;Registros/registro_rdap_dominio_principal.json
+2026-12-02 00:02;F5;RDAP y WHOIS;soysimon.co;"Sin RDAP; WHOIS: GoDaddy, 2020-06-08, NS SiteGround";Registros/registro_whois_dominio_secundario.txt
+2026-12-02 00:06:14;F2;Google;"""Simón Pulgarín"" site:soysimon.com";"Cerca de 67; mezcla de dominios; política de privacidad";Verificacion Google site
+2026-12-02 00:09:09;F2;Google;"""soysimon"" -site:instagram.com -site:youtube.com -site:tiktok.com";"Cerca de 4 220; correos, Facebook, Threads, Hotmart, ManyChat, reventa";Evidencias/google_alias_exclusiones.png
+2026-12-02 00:09:33;F2;Google;"intitle:""Simón Pulgarín"" -site:youtube.com -site:linkedin.com -site:instagram.com";"10; BrosNación, curso UGC";Evidencias/google_operador_intitle.png
+2026-12-02 00:09:57;F2;Google;inurl:soysimon -site:soysimon.com -site:instagram.com -site:hotmart.com;"Cerca de 73; Facebook con correo, @imsimon";Evidencias/google_operador_inurl.png
+2026-12-02 00:10:41;F2;Google;curso soysimon descargar OR mega OR barato -site:soysimon.com -site:hotmart.com;"Cerca de 57; ruido genérico";Consulta descartada (ruido)
+2026-12-02 00:11;F6;Wayback;soysimon.com/metodo-instagram/ (13/11/2024);Página y 3 imágenes descargadas;Registros/inspeccion_metadatos_exiftool.txt
+2026-12-02 00:11:42;F6;ExifTool 13.64;6 imágenes públicas;Sin EXIF, GPS, autor, XMP ni IPTC;Registros/inspeccion_metadatos_exiftool.txt
+2026-12-02 00:14:37;F4;Maltego CE 4.14.1;Apertura del grafo construido;42 entidades, 49 enlaces;Implementacion/grafo_huella_base.mtgx
+2026-12-02 08:45:22;F4;Maltego;To DNS Name - MX sobre soysimon.com;2 entidades;Evidencias/maltego_ejecucion_transformaciones.png
+2026-12-02 08:46;F4;Maltego;To IP Addresses [within Properties];0 entidades;Transform Output de Maltego
+2026-12-02 08:46;F4;Maltego;To DNS Name - NS;2 entidades;Transform Output de Maltego
+2026-12-02 08:46;F4;Maltego;To Website [Quick lookup];1 entidad;Transform Output de Maltego
+2026-12-02 08:48;F4;Maltego;Exportes: imagen, GraphML, reporte PDF, tabla;45 entidades, 54 enlaces;Evidencias/maltego_ejecucion_transformaciones.png
+2026-12-02 08:56:32;F5;nslookup (8.8.8.8 y 1.1.1.1);"TXT y _dmarc de soysimon.com; NS de soysimon.co";"Mismos SPF y DMARC; SERVFAIL en soysimon.co";Registros/dns_resolutor_google.txt
+2026-12-02 09:21;F4;Maltego;Website/NS/MX/SecurityTrails/DNS sobre danisalazar.com (coautora);8 entidades: infra Cloudflare y Google Workspace;Implementacion/grafo_huella_correlacionado.graphml
+2026-12-02 09:23;F4;Maltego;soysimon.com: SOA, correo WHOIS, Emails @domain, GPS, PGP, teléfono;"SOA (2), correos de registrador (2), simon@ (1); GPS/PGP/teléfono = 0";Panel Transform Output de Maltego
+2026-12-02 09:26;F4;Maltego;Reexporte del grafo ampliado;60 entidades, 70 enlaces;Implementacion/grafo_huella_correlacionado.graphml
+2026-12-02 10:10;F5;dnspython;Consulta autoritativa directa a los NS delegados de soysimon.co;REFUSED, sin autoridad: delegación colgante confirmada;Registros/verificacion_autoritativa_zona_co.txt
+2026-12-02 10:15;F5;dnstwist;Permutaciones de soysimon.com resueltas por A;4.417 permutaciones, 8 dominios parecidos registrados;Registros/permutaciones_dominios_similares.txt
+2026-12-02 10:20;F3;WhatsMyName;691 sitios para soysimon y simonpulgarin;"44 y 14 coincidencias; NSFW y brechas excluidas";Registros/extracto_whatsmyname_alias.txt
+2026-12-02 10:25;F3;Navegador (X);Perfil público x.com/simonpulgarin;Confirmada: banner de marca, 2011, 58.895 seguidores;Evidencias/web_perfil_oficial_x.png

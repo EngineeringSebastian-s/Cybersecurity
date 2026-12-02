@@ -1,0 +1,11 @@
+# Validación de delegación de soysimon.co (solo consultas DNS, sin reclamar la zona)
+
+Resolutor recursivo (1.1.1.1/8.8.8.8): NO resuelve -> NoNameservers All nameservers failed to answer the query soysimon.co. IN SOA: Server Do53:1.1.1.1@53 answered SERVFAIL; Server Do53:8.8.8.8@53 answered SERVFAIL
+
+Delegación en el padre (.co, vía a.registrydns.co.):
+  NS: ns1.giowm1101.siteground.biz.
+  NS: ns2.giowm1101.siteground.biz.
+
+Consulta directa a cada servidor delegado para la zona soysimon.co :
+  ns1.giowm1101.siteground.biz. (75.2.77.104) -> SOA: rcode=REFUSED autoritativo(AA)=False respuestas=0
+  ns2.giowm1101.siteground.biz. (99.83.229.113) -> SOA: rcode=REFUSED autoritativo(AA)=False respuestas=0

@@ -1,0 +1,10 @@
+permutaciones generadas: 4417
+registradas (resuelven A): 8
+  saysimon.com                 216.222.196.106
+  so.ysimon.com                54.243.117.197,13.223.25.84
+  sosimon.com                  217.70.184.38
+  soysim.on.com                172.64.147.241,104.18.40.15
+  soysimo.com                  3.33.130.190,15.197.148.33
+  soysimon.com                 75.2.60.5
+  soysimone.com                185.104.29.170
+  soysion.com                  104.21.50.108,172.67.204.242

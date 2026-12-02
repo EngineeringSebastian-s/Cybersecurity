@@ -1,0 +1,37 @@
+# Consultas DNS públicas sobre soysimon.com (2026-12-01 23:58:25 -0500), resolutor 1.1.1.1
+$ nslookup -type=A soysimon.com 1.1.1.1
+Address:  1.1.1.1
+Nombre:  soysimon.com
+Address:  75.2.60.5
+$ nslookup -type=AAAA soysimon.com 1.1.1.1
+Nombre:  soysimon.com
+$ nslookup -type=NS soysimon.com 1.1.1.1
+Address:  1.1.1.1
+soysimon.com	nameserver = ns44.domaincontrol.com
+soysimon.com	nameserver = ns43.domaincontrol.com
+$ nslookup -type=MX soysimon.com 1.1.1.1
+Address:  1.1.1.1
+soysimon.com	MX preference = 0, mail exchanger = smtp.secureserver.net
+soysimon.com	MX preference = 10, mail exchanger = mailstore1.secureserver.net
+$ nslookup -type=TXT soysimon.com 1.1.1.1
+Address:  1.1.1.1
+soysimon.com	text =
+	"v=spf1 include:secureserver.net -all"
+$ nslookup -type=TXT _dmarc.soysimon.com 1.1.1.1
+Address:  1.1.1.1
+_dmarc.soysimon.com	text =
+	"v=DMARC1; p=none; pct=100; rua=mailto:dmarc@fbl.optin.com;"
+$ nslookup cursos.soysimon.com 1.1.1.1
+Address:  1.1.1.1
+Nombre:  cdn.webflow.com
+Addresses:  2620:cb:2000::1
+	  198.202.211.1
+Aliases:  cursos.soysimon.com
+$ nslookup www.soysimon.com 1.1.1.1
+Address:  1.1.1.1
+Nombre:  soysimon.netlify.app
+Addresses:  2600:1f18:16e:df01::259
+	  2600:1f18:16e:df01::258
+	  98.84.224.111
+	  18.208.88.157
+Aliases:  www.soysimon.com

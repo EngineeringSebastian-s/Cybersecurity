@@ -1,0 +1,22 @@
+# Corroboración de SPF y DMARC con un segundo resolutor (8.8.8.8), 2026-12-02 08:56:32 -0500
+$ nslookup -type=TXT soysimon.com 8.8.8.8
+Respuesta no autoritativa:
+Address:  8.8.8.8
+soysimon.com	text =
+	"v=spf1 include:secureserver.net -all"
+$ nslookup -type=TXT _dmarc.soysimon.com 8.8.8.8
+Respuesta no autoritativa:
+Address:  8.8.8.8
+_dmarc.soysimon.com	text =
+	"v=DMARC1; p=none; pct=100; rua=mailto:dmarc@fbl.optin.com;"
+$ nslookup -type=NS soysimon.co 8.8.8.8
+*** dns.google no encuentra soysimon.co: Server failed
+Address:  8.8.8.8
+$ nslookup ns1.giowm1101.siteground.biz 8.8.8.8
+Respuesta no autoritativa:
+Address:  8.8.8.8
+Nombre:  ns1.giowm1101.siteground.biz
+Address:  75.2.77.104
+$ nslookup -type=NS soysimon.co 1.1.1.1
+*** one.one.one.one no encuentra soysimon.co: Server failed
+Address:  1.1.1.1

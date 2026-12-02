@@ -1,0 +1,115 @@
+# Inicio: 2026-12-01 23:58:24 -0500
+$ theHarvester -d soysimon.com -b crtsh,certspotter,hackertarget,rapiddns,otx,urlscan,waybackarchive,commoncrawl,robtex,subdomaincenter,thc,mojeek,yahoo -l 200
+*******************************************************************
+*  _   _                                            _             *
+* | |_| |__   ___    /\  /\__ _ _ ____   _____  ___| |_ ___ _ __  *
+* | __|  _ \ / _ \  / /_/ / _` | '__\ \ / / _ \/ __| __/ _ \ '__| *
+* | |_| | | |  __/ / __  / (_| | |   \ V /  __/\__ \ ||  __/ |    *
+*  \__|_| |_|\___| \/ /_/ \__,_|_|    \_/ \___||___/\__\___|_|    *
+*                                                                 *
+* theHarvester 5.0.0                                              *
+* Coded by Christian Martorella                                   *
+* Edge-Security Research                                          *
+* cmartorella@edge-security.com                                   *
+*                                                                 *
+*******************************************************************
+[*] Activity: P0 passive collection
+
+[*] Target: soysimon.com 
+
+[*] Source workers: requested=3; effective=3.
+[*] Searching Certspotter. 
+[*] Searching Commoncrawl. 
+[*] Searching Crtsh. 
+Created default api-keys.yaml at C:\Users\Sebastian\.theHarvester\api-keys.yaml
+[*] Searching Hackertarget. 
+[*] Searching Mojeek. 
+[*] Searching Otx. 
+[*] Searching Rapiddns. 
+[*] Searching Robtex. 
+[*] Searching Subdomaincenter. 
+[*] Searching Thc. 
+[*] Searching Urlscan. 
+[*] Searching Waybackarchive. 
+WARNING theHarvester.discovery.commoncrawl: Common Crawl API error for index CC-MAIN-2026-47: Expecting value: line 1 column 1 (char 0)
+WARNING theHarvester.discovery.commoncrawl: Common Crawl API error for index CC-MAIN-2026-43: Expecting value: line 1 column 1 (char 0)
+WARNING theHarvester.discovery.commoncrawl: Common Crawl API error for index CC-MAIN-2026-43: Expecting value: line 1 column 1 (char 0)
+[*] Searching Yahoo. 
+WARNING theHarvester.discovery.commoncrawl: Common Crawl API error for index CC-MAIN-2026-34: Expecting value: line 1 column 1 (char 0)
+WARNING theHarvester.discovery.commoncrawl: Common Crawl API error for index CC-MAIN-2026-30: Expecting value: line 1 column 1 (char 0)
+WARNING theHarvester.discovery.commoncrawl: Common Crawl page error for index CC-MAIN-2026-25: http-504
+WARNING theHarvester.discovery.commoncrawl: Common Crawl API error for index CC-MAIN-2026-25: Expecting value: line 1 column 1 (char 0)
+WARNING theHarvester.discovery.commoncrawl: Common Crawl page error for index CC-MAIN-2026-21: http-504
+WARNING theHarvester.discovery.commoncrawl: Common Crawl API error for index CC-MAIN-2026-21: Expecting value: line 1 column 1 (char 0)
+
+[*] IPs found: 7
+-------------------
+18.208.88.157
+192.185.0.218
+198.202.211.1
+3.33.152.147
+35.202.21.90
+75.2.60.5
+
+[*] No emails found.
+
+[*] No people found.
+
+[*] Hosts found: 47
+---------------------
+127.soysimon.com
+147.soysimon.com
+49.soysimon.com
+63.soysimon.com
+97.soysimon.com
+ads.soysimon.com
+comunidad.soysimon.com
+comunidadw.soysimon.com
+comunidadx.soysimon.com
+creativo.soysimon.com
+curso.soysimon.com
+cursos.soysimon.com
+cursow.soysimon.com
+cursox.soysimon.com
+cyber.soysimon.com
+cyberw.soysimon.com
+es.soysimon.com
+igpro.soysimon.com
+ingreso.soysimon.com
+instagram.soysimon.com
+links.soysimon.com
+live.soysimon.com
+login.soysimon.com
+masterclass.soysimon.com
+oferta.soysimon.com
+pdf.soysimon.com
+pixel.soysimon.com
+reels.soysimon.com
+regalo.soysimon.com
+retos.soysimon.com
+taller.soysimon.com
+tareas.soysimon.com
+testimonios.soysimon.com
+www.127.soysimon.com
+www.147.soysimon.com
+www.49.soysimon.com
+www.63.soysimon.com
+www.ads.soysimon.com
+www.es.soysimon.com
+www.links.soysimon.com
+www.live.soysimon.com
+www.login.soysimon.com
+www.masterclass.soysimon.com
+www.pixel.soysimon.com
+www.retos.soysimon.com
+www.soysimon.com
+www.taller.soysimon.com
+
+[*] Reporting started.
+[*] XML File saved.
+[*] JSON File saved.
+
+
+
+[*] JSONL File saved.
+# Fin: 2026-12-02 00:00:26 -0500

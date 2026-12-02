@@ -1,0 +1,42 @@
+# Resolución DNS (resolutor 1.1.1.1) de los nombres vistos en crt.sh, 2026-12-01T23:59:33-05:00
+127.soysimon.com                   NO resuelve                                           
+147.soysimon.com                   NO resuelve                                           
+49.soysimon.com                    NO resuelve                                           
+63.soysimon.com                    NO resuelve                                           
+97.soysimon.com                    NO resuelve                                           
+ads.soysimon.com                   resuelve     cdn.webflow.com                          2620
+comunidad.soysimon.com             NO resuelve                                           
+creativo.soysimon.com              NO resuelve                                           
+curso.soysimon.com                 NO resuelve                                           
+cursos.soysimon.com                resuelve     cdn.webflow.com                          2620
+cyber.soysimon.com                 NO resuelve                                           
+es.soysimon.com                    NO resuelve                                           
+igpro.soysimon.com                 NO resuelve                                           
+ingreso.soysimon.com               NO resuelve                                           
+instagram.soysimon.com             NO resuelve                                           
+links.soysimon.com                 resuelve     links.soysimon.com                       15.197.142.173
+live.soysimon.com                  NO resuelve                                           
+login.soysimon.com                 NO resuelve                                           
+masterclass.soysimon.com           NO resuelve                                           
+oferta.soysimon.com                NO resuelve                                           
+pdf.soysimon.com                   NO resuelve                                           
+pixel.soysimon.com                 NO resuelve                                           
+reels.soysimon.com                 NO resuelve                                           
+regalo.soysimon.com                NO resuelve                                           
+retos.soysimon.com                 NO resuelve                                           
+soysimon.com                       resuelve     soysimon.com                             75.2.60.5
+taller.soysimon.com                NO resuelve                                           
+tareas.soysimon.com                NO resuelve                                           
+testimonios.soysimon.com           NO resuelve                                           
+www.127.soysimon.com               NO resuelve                                           
+www.147.soysimon.com               NO resuelve                                           
+www.49.soysimon.com                NO resuelve                                           
+www.63.soysimon.com                NO resuelve                                           
+www.ads.soysimon.com               NO resuelve                                           
+www.links.soysimon.com             NO resuelve                                           
+www.live.soysimon.com              NO resuelve                                           
+www.login.soysimon.com             NO resuelve                                           
+www.masterclass.soysimon.com       NO resuelve                                           
+www.retos.soysimon.com             NO resuelve                                           
+www.soysimon.com                   resuelve     soysimon.netlify.app                     2600
+www.taller.soysimon.com            NO resuelve                                           
