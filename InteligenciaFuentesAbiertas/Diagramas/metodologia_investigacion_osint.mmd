@@ -1,0 +1,29 @@
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Arial','fontSize':'17px','primaryColor':'#E8F3EE','primaryBorderColor':'#0B3D2B','lineColor':'#0B3D2B','primaryTextColor':'#1A1A1A','clusterBkg':'#F7FAF8','clusterBorder':'#8FA89B'},'flowchart':{'wrappingWidth':260,'nodeSpacing':22,'rankSpacing':34,'padding':10}}}%%
+flowchart LR
+  F1["<b>Fase 1. Planificación</b><br/>objetivo, alcance,<br/>exclusiones, hipótesis<br/>y bitácora"]
+  subgraph REC["Recolección pasiva"]
+    direction TB
+    F2["<b>Fase 2. Buscadores</b><br/>Bing, Brave, Google<br/>site, intitle, inurl,<br/>filetype, exclusión"]
+    F3["<b>Fase 3. Alias</b><br/>Sherlock y Maigret"]
+    F5["<b>Fase 5. Dominio</b><br/>nslookup, theHarvester,<br/>crt.sh, RDAP, WHOIS"]
+    F6["<b>Fase 6. Metadatos e historia</b><br/>ExifTool y Wayback"]
+    F2 --> F3
+    F3 --> F5
+    F5 --> F6
+  end
+  subgraph ANA["Validación y análisis"]
+    direction TB
+    V{"¿Dos fuentes<br/>independientes?"}
+    F4["<b>Fase 4. Maltego</b><br/>verde: confirmado<br/>naranja: probable<br/>rojo: descartado"]
+    F7["<b>Fase 7. Huella digital</b><br/>categorías, matriz<br/>y fichas"]
+    R["Abusos, riesgo y<br/>recomendaciones"]
+    V --> F4
+    F4 --> F7
+    F7 --> R
+  end
+  F1 --> REC
+  REC -- "candidatos" --> ANA
+  classDef fase fill:#E8F3EE,stroke:#0B3D2B,stroke-width:1.5px;
+  classDef fin fill:#0B3D2B,color:#FFFFFF,stroke:#0B3D2B;
+  class F1,F2,F3,F4,F5,F6,F7,V fase
+  class R fin
