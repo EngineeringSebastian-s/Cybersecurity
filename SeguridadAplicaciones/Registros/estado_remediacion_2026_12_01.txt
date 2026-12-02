@@ -1,0 +1,54 @@
+# Verificación del estado posterior a la auditoría · 2026-12-01
+
+## PR de remediación (gh pr view)
+$ gh pr view 8 -R SmartPotTech/.github --json number,state,mergedAt,closedAt,title
+#8 MERGED merged:2026-11-09T20:38:01Z closed:2026-11-09T20:38:01Z · Restrict QA harness targets to loopback hosts to close SSRF findings [skip deploy] #no-deploy
+$ gh pr view 14 -R SmartPotTech/SmartPot-API --json number,state,mergedAt,closedAt,title
+#14 MERGED merged:2026-11-09T20:38:08Z closed:2026-11-09T20:38:08Z · Pin the Go 1.27.3 toolchain so local builds skip vulnerable 1.27.0-1.27.2 [skip deploy] #no-deploy
+$ gh pr view 10 -R SmartPotTech/SmartPot-DB --json number,state,mergedAt,closedAt,title
+#10 CLOSED merged:- closed:2026-11-09T20:38:17Z · Flatten the image so the base layer gosu binary is no longer shipped [skip deploy] #no-deploy
+$ gh pr view 121 -R SmartPotTech/SmartPot-API-Java --json number,state,mergedAt,closedAt,title
+#121 MERGED merged:2026-11-01T03:43:31Z closed:2026-11-01T03:43:31Z · Pin the patched Jackson 3.1.8 and 2.21.8 BOMs [skip deploy] #no-deploy
+$ gh pr view 123 -R SmartPotTech/SmartPot-API-Java --json number,state,mergedAt,closedAt,title
+#123 MERGED merged:2026-11-01T03:56:49Z closed:2026-11-01T03:56:49Z · Pin Logback 1.6.5 for the logback-classic directory traversal fix [skip deploy] #no-deploy
+
+## Dockerfile de SmartPot-DB en main: ¿tiene la etapa scratch del PR #10?
+$ gh api repos/SmartPotTech/SmartPot-DB/contents/Dockerfile | grep -c scratch
+0
+FROM timescale/timescaledb:2.17.2-pg17
+RUN apk upgrade --no-cache     && apk add --no-cache su-exec     && rm -f /usr/local/bin/timescaledb-tune /usr/local/bin/timescaledb-parallel-copy              /docker-entrypoint-initdb.d/001_timescaledb_tune.sh     && ln -sf /sbin/su-exec /usr/local/bin/gosu
+
+## Reescaneo de la imagen publicada
+$ snyk container test ghcr.io/smartpottech/smartpot-db:latest --json
+Paquetes del sistema (apk): 78 vulnerabilidades únicas · {'high': 43, 'low': 457, 'medium': 21}
+Aplicación /usr/local/bin/gosu: 120 vulnerabilidades únicas · {'critical': 4, 'high': 63, 'low': 3, 'medium': 50}
+  CVE críticas: CVE-2023-24538, CVE-2023-24540, CVE-2024-24790, CVE-2025-22871
+(la imagen anterior ghcr.io/smartpottech/smartpot-db-postgre ya no es accesible: «requested access to the resource is denied»)
+
+## Despliegues de producción posteriores a la auditoría
+$ gh run list -R SmartPotTech/.github --workflow "Deploy to Production"
+2026-11-14T02:31Z workflow_dispatch success
+2026-11-10T19:49Z workflow_dispatch success
+2026-11-10T19:02Z workflow_dispatch success
+2026-11-09T21:14Z workflow_dispatch success
+2026-11-07T03:22Z workflow_dispatch success
+2026-11-05T14:58Z push success
+2026-11-05T14:22Z workflow_dispatch success
+2026-11-05T13:53Z workflow_dispatch success
+2026-11-05T06:15Z push success
+2026-11-05T06:04Z workflow_dispatch success
+
+## Compose de producción pasa al Stack B
+3986699 2026-11-05 Update production environment compose and environment template to Stack B [skip deploy]
+
+## Token de Telegram (secret scanning)
+SmartPot-IoT-Python alerta #1 resolved · Telegram Bot Token · resuelta 2026-11-09 como revoked
+
+## Alertas que el informe dejaba por resolver
+$ gh api repos/SmartPotTech/SmartPot-API-Java/code-scanning/alerts/62
+#62 dismissed · won't fix · 2026-11-09 · java/spring-disabled-csrf-protection
+$ gh api repos/SmartPotTech/SmartPot-DataGenerator/dependabot/alerts (rustls-webpki)
+#4 dismissed · tolerable_risk · 2026-11-09
+#3 dismissed · tolerable_risk · 2026-11-09
+#2 dismissed · tolerable_risk · 2026-11-09
+#1 dismissed · tolerable_risk · 2026-11-09
