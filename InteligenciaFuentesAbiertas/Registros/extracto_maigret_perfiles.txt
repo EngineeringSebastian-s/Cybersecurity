@@ -1,0 +1,30 @@
+# Inicio: 2026-12-01 23:54:34 -0500
+$ maigret soysimon --timeout 20 --no-progressbar -T -H
+[...] base de 16 668 sitios; búsqueda en los 511 más visitados
+[*] Checking username soysimon on:
+[+] YouTube: https://www.youtube.com/@soysimon/about
+ ├─youtube_channel_id: UCVT8r1hFZmTXWcM6k-C_JSw
+ ├─fullname: soysimon
+ ├─channel_url: http://www.youtube.com/@soysimon
+ ├─is_family_safe: True
+ ├─created_at: Se unió el 5 oct 2006
+ ├─follower_count: 4 suscriptores
+ ├─views_count: 914 vistas
+ └─videos_count: 8 videos
+[+] Bluesky: https://bsky.app/profile/soysimon.bsky.social
+ ├─uid: did:plc:3u5vhvbfpxp35ahhabpxcgpr
+ ├─username: soysimon
+ ├─fullname: [otra persona, omitido]
+ ├─bio: [omitida: residente en otro país]
+[+] Calendly: https://calendly.com/soysimon
+ ├─fullname: Dani Salazar
+ ├─username: soysimon
+ └─timezone: America/Bogota
+[...] 40 coincidencias más, ver anexo B
+[*] Short text report:
+Search by username soysimon returned 43 accounts.
+Found target's other IDs: SoySimon, 17274 (wikimapia_uid), Soysimon, SOYSIMON.
+Search by wikimapia_uid 17274 returned 1 accounts.
+Extended info extracted from 26 accounts.
+Countries: us, cn, ru, ve
+# Fin: 2026-12-01 23:55:20 -0500

@@ -1,0 +1,52 @@
+# Inicio: 2026-12-01 23:54:06 -0500
+$ sherlock soysimon --timeout 20 --print-found --csv
+[*] Checking username soysimon on:
+
+
+[+] 7Cups: https://www.7cups.com/@soysimon
+[+] AniWorld: https://aniworld.to/user/profil/soysimon
+[+] Bandcamp: https://www.bandcamp.com/soysimon
+[+] Bluesky: https://bsky.app/profile/soysimon.bsky.social
+[+] Carrd: https://soysimon.carrd.co/
+[+] Chess: https://www.chess.com/member/soysimon
+[+] Discord: https://discord.com
+[+] Dribbble: https://dribbble.com/soysimon
+[+] Duolingo: https://www.duolingo.com/profile/soysimon
+[+] Empretienda AR: https://soysimon.empretienda.com.ar
+[+] Envato Forum: https://forums.envato.com/u/soysimon
+[+] F3.cool: https://f3.cool/soysimon/
+[+] Flickr: https://www.flickr.com/people/soysimon
+[+] Flipboard: https://flipboard.com/@soysimon
+[+] Freesound: https://freesound.org/people/soysimon/
+[+] Giphy: https://giphy.com/soysimon
+[+] GitHub: https://www.github.com/soysimon
+[+] Hackaday: https://hackaday.io/soysimon
+[+] Houzz: https://houzz.com/user/soysimon
+[+] HudsonRock: https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-username?username=soysimon
+[+] Kick: https://kick.com/soysimon
+[+] Memrise: https://www.memrise.com/user/soysimon/
+[+] Myspace: https://myspace.com/soysimon
+[+] Patreon: https://www.patreon.com/soysimon
+[+] Pokemon Showdown: https://pokemonshowdown.com/users/soysimon
+[+] Scratch: https://scratch.mit.edu/users/soysimon
+[+] Snapchat: https://www.snapchat.com/add/soysimon
+[+] Steam Community (User): https://steamcommunity.com/id/soysimon/
+[+] Substack: https://soysimon.substack.com/
+[+] TikTok: https://www.tiktok.com/@soysimon
+[+] Telegram: https://t.me/soysimon
+[+] Tellonym.me: https://tellonym.me/soysimon
+[+] TradingView: https://www.tradingview.com/u/soysimon/
+[+] Venmo: https://account.venmo.com/u/soysimon
+[+] Wattpad: https://www.wattpad.com/user/soysimon
+[+] Xbox Gamertag: https://xboxgamertag.com/search/soysimon
+[+] YouTube: https://www.youtube.com/@soysimon
+[+] couchsurfing: https://www.couchsurfing.com/people/soysimon
+[+] geocaching: https://www.geocaching.com/p/default.aspx?u=soysimon
+[+] hunting: https://www.hunting.ru/forum/members/?username=soysimon
+[+] Pinterest: https://www.pinterest.com/soysimon/
+[+] threads: https://www.threads.net/@soysimon
+[+] BabyRu: https://www.baby.ru/u/soysimon
+
+[*] Search completed with 43 results
+
+# Fin: 2026-12-01 23:54:34 -0500

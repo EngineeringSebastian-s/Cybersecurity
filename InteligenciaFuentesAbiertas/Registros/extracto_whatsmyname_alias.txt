@@ -1,0 +1,18 @@
+$ python wmncheck.py wmn-data.json   # WhatsMyName: 691 sitios; usuarios "soysimon" y "simonpulgarin"
+
+### "soysimon"  ->  44 coincidencias
+#   el alias es una frase común, así que la mayoría son de otras personas.
+#   re-encuentra las cuentas ya corroboradas y aporta pistas sin confirmar:
+  [social]   X           x.com/soysimon          (no es del objetivo: otra persona)
+  [social]   TikTok      tiktok.com/@soysimon     (falso positivo: 8 seguidores)
+  [misc]     Calendly    calendly.com/soysimon    (probable, ya en el grafo)
+  [social]   Linktree / Substack / Telegram / Bluesky / Kick / Gettr ... (sin corroborar)
+# excluidas por minimización (no se abren ni se interpretan):
+  [xx NSFW]  Fansly, XVideos
+  [brecha]   HudsonRock (registros de malware)
+
+### "simonpulgarin"  ->  14 coincidencias
+  [social]   X           x.com/simonpulgarin      (CONFIRMADA; ver figura del perfil)
+  [archivado] Twitter    web.archive.org/.../twitter.com/simonpulgarin
+  [social]   TikTok / Telegram / Kwai / Ko-Fi / Kaggle / Twitch ... (sin corroborar)
+  [xx NSFW]  XVideos                               (excluida, no abierta)
