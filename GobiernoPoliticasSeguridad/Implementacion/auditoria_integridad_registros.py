@@ -17,6 +17,7 @@ auditoría nativa del gestor de base de datos y el registro se envía en tiempo 
 
 Uso: python demo_auditoria.py
 """
+
 import hashlib
 import sqlite3
 import sys
@@ -64,10 +65,38 @@ END;
 CAMPOS_CRITICOS = ("beneficiario", "iban_cobro", "capital_asegurado", "estado")
 
 POLIZAS = [
-    ("VID-2024-000187", "Lucía Herrero Vidal", "Andrés Pastor Gil", "ES91 **** **** 1332", 60000, "vigente"),
-    ("VID-2024-000245", "Ignacio Vera Cano", "Marta Solís Rey", "ES76 **** **** 0419", 90000, "vigente"),
-    ("VID-2025-000310", "Marta Solís Rey", "Ignacio Vera Cano", "ES12 **** **** 7750", 120000, "vigente"),
-    ("VID-2025-000402", "Andrés Pastor Gil", "Lucía Herrero Vidal", "ES45 **** **** 2206", 45000, "vigente"),
+    (
+        "VID-2024-000187",
+        "Lucía Herrero Vidal",
+        "Andrés Pastor Gil",
+        "ES91 **** **** 1332",
+        60000,
+        "vigente",
+    ),
+    (
+        "VID-2024-000245",
+        "Ignacio Vera Cano",
+        "Marta Solís Rey",
+        "ES76 **** **** 0419",
+        90000,
+        "vigente",
+    ),
+    (
+        "VID-2025-000310",
+        "Marta Solís Rey",
+        "Ignacio Vera Cano",
+        "ES12 **** **** 7750",
+        120000,
+        "vigente",
+    ),
+    (
+        "VID-2025-000402",
+        "Andrés Pastor Gil",
+        "Lucía Herrero Vidal",
+        "ES45 **** **** 2206",
+        45000,
+        "vigente",
+    ),
 ]
 
 
@@ -79,8 +108,10 @@ def titulo(texto):
 
 
 def sesion(con, fecha_hora, usuario, ip, aplicacion, tique):
-    con.execute("UPDATE contexto_sesion SET fecha_hora=?, usuario=?, ip_origen=?, aplicacion=?, tique_cambio=?",
-                (fecha_hora, usuario, ip, aplicacion, tique))
+    con.execute(
+        "UPDATE contexto_sesion SET fecha_hora=?, usuario=?, ip_origen=?, aplicacion=?, tique_cambio=?",
+        (fecha_hora, usuario, ip, aplicacion, tique),
+    )
 
 
 def cambia(con, poliza, campo, valor):
@@ -90,18 +121,33 @@ def cambia(con, poliza, campo, valor):
 def imprime_registro(filas):
     for r in filas:
         tique = r["tique_cambio"] or "(sin tique)"
-        print(f"[{r['id']}] {r['fecha_hora']} | {r['usuario']} | IP {r['ip_origen']} | {r['aplicacion']} | {tique}")
-        print(f"     {r['id_poliza']} · {r['campo']}: {r['valor_anterior']} -> {r['valor_nuevo']}"
-              f"   hash {r['hash_registro'][:12]}…")
+        print(
+            f"[{r['id']}] {r['fecha_hora']} | {r['usuario']} | IP {r['ip_origen']} | {r['aplicacion']} | {tique}"
+        )
+        print(
+            f"     {r['id_poliza']} · {r['campo']}: {r['valor_anterior']} -> {r['valor_nuevo']}"
+            f"   hash {r['hash_registro'][:12]}…"
+        )
 
 
 def verifica_cadena(con):
     """Recalcula la cadena de hash de principio a fin y dice dónde se rompe, si se rompe."""
     previo, total = "INICIO", 0
     for r in con.execute("SELECT * FROM auditoria_polizas ORDER BY id"):
-        base = "|".join([previo, r["fecha_hora"], r["usuario"], r["ip_origen"], r["aplicacion"],
-                         r["tique_cambio"] or "", r["id_poliza"], r["campo"],
-                         str(r["valor_anterior"]), str(r["valor_nuevo"])])
+        base = "|".join(
+            [
+                previo,
+                r["fecha_hora"],
+                r["usuario"],
+                r["ip_origen"],
+                r["aplicacion"],
+                r["tique_cambio"] or "",
+                r["id_poliza"],
+                r["campo"],
+                str(r["valor_anterior"]),
+                str(r["valor_nuevo"]),
+            ]
+        )
         esperado = hashlib.sha256(base.encode("utf-8")).hexdigest()
         if r["hash_anterior"] != previo or r["hash_registro"] != esperado:
             return f"CADENA ROTA en el registro [{r['id']}]: falta o se alteró un registro anterior"
@@ -113,7 +159,9 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     con = sqlite3.connect(":memory:")
     con.row_factory = sqlite3.Row
-    con.create_function("sha256", 1, lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest())
+    con.create_function(
+        "sha256", 1, lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()
+    )
     con.executescript(ESQUEMA)
     for campo in CAMPOS_CRITICOS:
         con.executescript(DISPARADOR.format(campo=campo))
@@ -121,45 +169,93 @@ def main():
 
     titulo("1. CAMBIOS DEL DÍA 9 Y DE LA MADRUGADA DEL 10 DE MARZO")
     # Cambios legítimos: los hace la aplicación, en horario de oficina y con tique de cambio aprobado.
-    sesion(con, "2026-03-09 10:14:07", "app_polizas", "10.10.20.15", APLICACION_AUTORIZADA, "CHG-2026-0412")
+    sesion(
+        con,
+        "2026-03-09 10:14:07",
+        "app_polizas",
+        "10.10.20.15",
+        APLICACION_AUTORIZADA,
+        "CHG-2026-0412",
+    )
     cambia(con, "VID-2024-000245", "beneficiario", "Lucía Herrero Vidal")
-    sesion(con, "2026-03-09 16:42:31", "app_polizas", "10.10.20.15", APLICACION_AUTORIZADA, "CHG-2026-0415")
+    sesion(
+        con,
+        "2026-03-09 16:42:31",
+        "app_polizas",
+        "10.10.20.15",
+        APLICACION_AUTORIZADA,
+        "CHG-2026-0415",
+    )
     cambia(con, "VID-2025-000402", "iban_cobro", "ES45 **** **** 9914")
     # Cambios no autorizados: misma cuenta de servicio y misma IP (suplantada), pero de madrugada, con un
     # cliente SQL que no es la aplicación y sin tique.
-    sesion(con, "2026-03-10 02:47:19", "app_polizas", "10.10.20.15", "cliente-sql", None)
+    sesion(
+        con, "2026-03-10 02:47:19", "app_polizas", "10.10.20.15", "cliente-sql", None
+    )
     cambia(con, "VID-2025-000310", "beneficiario", "Tercero no vinculado")
-    sesion(con, "2026-03-10 02:48:02", "app_polizas", "10.10.20.15", "cliente-sql", None)
+    sesion(
+        con, "2026-03-10 02:48:02", "app_polizas", "10.10.20.15", "cliente-sql", None
+    )
     cambia(con, "VID-2025-000310", "iban_cobro", "ES00 **** **** 6666")
-    sesion(con, "2026-03-10 02:49:40", "app_polizas", "10.10.20.15", "cliente-sql", None)
+    sesion(
+        con, "2026-03-10 02:49:40", "app_polizas", "10.10.20.15", "cliente-sql", None
+    )
     cambia(con, "VID-2024-000187", "capital_asegurado", 250000)
     # Un cambio legítimo más, ya en la mañana del día 10.
-    sesion(con, "2026-03-10 09:05:12", "app_polizas", "10.10.20.15", APLICACION_AUTORIZADA, "CHG-2026-0420")
+    sesion(
+        con,
+        "2026-03-10 09:05:12",
+        "app_polizas",
+        "10.10.20.15",
+        APLICACION_AUTORIZADA,
+        "CHG-2026-0420",
+    )
     cambia(con, "VID-2024-000245", "estado", "suspendida")
-    print("Registro de auditoría completo (una fila por cada cambio en un campo crítico):")
-    imprime_registro(con.execute("SELECT * FROM auditoria_polizas ORDER BY id").fetchall())
+    print(
+        "Registro de auditoría completo (una fila por cada cambio en un campo crítico):"
+    )
+    imprime_registro(
+        con.execute("SELECT * FROM auditoria_polizas ORDER BY id").fetchall()
+    )
 
     titulo("2. CONSULTAS DE AUDITORÍA: ¿QUÉ CAMBIOS NO ESTÁN AUTORIZADOS?")
     print("Regla A. Cambios en campos críticos sin tique de cambio aprobado:")
     print("  SELECT * FROM auditoria_polizas WHERE tique_cambio IS NULL;")
-    sin_tique = con.execute("SELECT * FROM auditoria_polizas WHERE tique_cambio IS NULL").fetchall()
+    sin_tique = con.execute(
+        "SELECT * FROM auditoria_polizas WHERE tique_cambio IS NULL"
+    ).fetchall()
     imprime_registro(sin_tique)
     print()
-    print("Regla B. Cambios fuera del horario de operación (08:00 a 20:00) o hechos sin la aplicación:")
-    print("  SELECT ... WHERE time(fecha_hora) NOT BETWEEN '08:00:00' AND '20:00:00' OR aplicacion <> 'core-polizas';")
-    resumen = con.execute("""
+    print(
+        "Regla B. Cambios fuera del horario de operación (08:00 a 20:00) o hechos sin la aplicación:"
+    )
+    print(
+        "  SELECT ... WHERE time(fecha_hora) NOT BETWEEN '08:00:00' AND '20:00:00' OR aplicacion <> 'core-polizas';"
+    )
+    resumen = con.execute(
+        """
         SELECT usuario, ip_origen, aplicacion, date(fecha_hora) AS dia, COUNT(*) AS cambios,
                MIN(time(fecha_hora)) AS desde, MAX(time(fecha_hora)) AS hasta, COUNT(DISTINCT id_poliza) AS polizas
         FROM auditoria_polizas
         WHERE time(fecha_hora) NOT BETWEEN '08:00:00' AND '20:00:00' OR aplicacion <> ?
-        GROUP BY usuario, ip_origen, aplicacion, dia""", (APLICACION_AUTORIZADA,)).fetchall()
+        GROUP BY usuario, ip_origen, aplicacion, dia""",
+        (APLICACION_AUTORIZADA,),
+    ).fetchall()
     for r in resumen:
-        print(f"  HALLAZGO: {r['cambios']} cambios en {r['polizas']} pólizas el {r['dia']} entre las {r['desde']} y "
-              f"las {r['hasta']}")
-        print(f"            usuario {r['usuario']}, IP {r['ip_origen']}, aplicación {r['aplicacion']}")
+        print(
+            f"  HALLAZGO: {r['cambios']} cambios en {r['polizas']} pólizas el {r['dia']} entre las {r['desde']} y "
+            f"las {r['hasta']}"
+        )
+        print(
+            f"            usuario {r['usuario']}, IP {r['ip_origen']}, aplicación {r['aplicacion']}"
+        )
     print()
-    print("Lectura del auditor: la IP coincide con la del servidor de aplicaciones porque fue suplantada, así que")
-    print("la dirección de origen no sirve como prueba. Delatan el cambio la falta de tique, la hora y el cliente.")
+    print(
+        "Lectura del auditor: la IP coincide con la del servidor de aplicaciones porque fue suplantada, así que"
+    )
+    print(
+        "la dirección de origen no sirve como prueba. Delatan el cambio la falta de tique, la hora y el cliente."
+    )
 
     titulo("3. INTEGRIDAD DEL PROPIO REGISTRO DE AUDITORÍA")
     print("Verificación inicial ->", verifica_cadena(con))
@@ -171,27 +267,51 @@ def main():
     except sqlite3.DatabaseError as e:
         print(f"  BLOQUEADO: {e}")
     print()
-    print("Intento con privilegios de administrador (se elimina la protección y se borra el registro [4]):")
-    copia = [dict(r) for r in con.execute("SELECT * FROM auditoria_polizas ORDER BY id")]   # copia en el SIEM
+    print(
+        "Intento con privilegios de administrador (se elimina la protección y se borra el registro [4]):"
+    )
+    copia = [
+        dict(r) for r in con.execute("SELECT * FROM auditoria_polizas ORDER BY id")
+    ]  # copia en el SIEM
     con.execute("DROP TRIGGER auditoria_sin_delete")
     con.execute("DELETE FROM auditoria_polizas WHERE id = 4")
     print("Verificación posterior ->", verifica_cadena(con))
-    faltan = sorted({r["id"] for r in copia} - {r["id"] for r in con.execute("SELECT id FROM auditoria_polizas")})
-    print(f"Contraste con la copia enviada al almacén inmutable: falta el registro {faltan}; se recupera de la copia.")
+    faltan = sorted(
+        {r["id"] for r in copia}
+        - {r["id"] for r in con.execute("SELECT id FROM auditoria_polizas")}
+    )
+    print(
+        f"Contraste con la copia enviada al almacén inmutable: falta el registro {faltan}; se recupera de la copia."
+    )
 
     titulo("4. TRATAMIENTO: REVERSIÓN CON LOS VALORES ANTERIORES (TAMBIÉN AUDITADA)")
-    sesion(con, "2026-03-10 11:30:00", "app_polizas", "10.10.20.15", APLICACION_AUTORIZADA, "INC-2026-0031")
+    sesion(
+        con,
+        "2026-03-10 11:30:00",
+        "app_polizas",
+        "10.10.20.15",
+        APLICACION_AUTORIZADA,
+        "INC-2026-0031",
+    )
     for r in sin_tique:
         cambia(con, r["id_poliza"], r["campo"], r["valor_anterior"])
-        print(f"  Revertido {r['id_poliza']} · {r['campo']}: {r['valor_nuevo']} -> {r['valor_anterior']}"
-              f"   (tique INC-2026-0031)")
+        print(
+            f"  Revertido {r['id_poliza']} · {r['campo']}: {r['valor_nuevo']} -> {r['valor_anterior']}"
+            f"   (tique INC-2026-0031)"
+        )
     print()
     print("Estado final de las pólizas afectadas:")
-    for r in con.execute("SELECT * FROM polizas WHERE id_poliza IN ('VID-2025-000310', 'VID-2024-000187')"):
-        print(f"  {r['id_poliza']} | beneficiario: {r['beneficiario']} | cobro: {r['iban_cobro']} | "
-              f"capital: {r['capital_asegurado']} | {r['estado']}")
+    for r in con.execute(
+        "SELECT * FROM polizas WHERE id_poliza IN ('VID-2025-000310', 'VID-2024-000187')"
+    ):
+        print(
+            f"  {r['id_poliza']} | beneficiario: {r['beneficiario']} | cobro: {r['iban_cobro']} | "
+            f"capital: {r['capital_asegurado']} | {r['estado']}"
+        )
     total = con.execute("SELECT COUNT(*) FROM auditoria_polizas").fetchone()[0]
-    print(f"Registros de auditoría tras la reversión: {total} (las reversiones quedan registradas con su tique).")
+    print(
+        f"Registros de auditoría tras la reversión: {total} (las reversiones quedan registradas con su tique)."
+    )
 
 
 if __name__ == "__main__":
