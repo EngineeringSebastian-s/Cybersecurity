@@ -24,22 +24,38 @@ SALIDAS="${SALIDAS:-./salidas}"
 AWS="${AWS:-aws}"
 REGION="${AWS_DEFAULT_REGION:-us-east-1}"
 BASE="https://$BUCKET.s3.$REGION.amazonaws.com"
-IP_AJENA="203.0.113.10"                # dirección reservada para documentación (RFC 5737): nunca es la del equipo
+IP_AJENA="203.0.113.10" # dirección reservada para documentación (RFC 5737): nunca es la del equipo
 ETIQUETAS='TagSet=[{Key=Proposito,Value=laboratorio-academico},{Key=Expira,Value=mismo-dia}]'
 DIR="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$SALIDAS"
-TMP="_tmp_practica"; mkdir -p "$TMP"   # ruta relativa: la CLI en Windows no entiende /tmp de Git Bash
+TMP="_tmp_practica"
+mkdir -p "$TMP" # ruta relativa: la CLI en Windows no entiende /tmp de Git Bash
 
-paso() { ARCH="$SALIDAS/$1.txt"; : > "$ARCH"; echo "=== $2 ===" | tee -a "$ARCH"; echo "AWS, región $REGION ($(date '+%Y-%m-%d %H:%M:%S %z'))" | tee -a "$ARCH"; }
-cmd()  { echo "\$ aws $*" | tee -a "$ARCH"; $AWS "$@" 2>&1 | tr -d '\r' | sed '/^$/d' | tee -a "$ARCH"; }
-nota() { echo "# $*" | tee -a "$ARCH"; }
-http() {  # petición sin credenciales: línea de estado, tipo de contenido y cuerpo
-  curl -s -i "$1" | tr -d '\r' | awk 'NR==1{print;next} /^$/{c=1;next} c && !/^<\?xml/{print;next} tolower($0)~/^content-type/{print}' | tee -a "$ARCH"
+paso() {
+	ARCH="$SALIDAS/$1.txt"
+	: >"$ARCH"
+	echo "=== $2 ===" | tee -a "$ARCH"
+	echo "AWS, región $REGION ($(date '+%Y-%m-%d %H:%M:%S %z'))" | tee -a "$ARCH"
 }
-anonimo() { local u="$BASE/${1:-prueba.txt}"; echo "\$ curl -i \"$u\"    (sin credenciales)" | tee -a "$ARCH"; http "$u"; }
-prefirmada() { echo "\$ curl -i \"<dirección prefirmada>\"" | tee -a "$ARCH"; http "$PRE"; }
-politica_ip() {  # $1: IP, $2: recurso dentro del bucket, $3: Sid, $4: archivo de salida
-  cat > "$4" <<JSON
+cmd() {
+	echo "\$ aws $*" | tee -a "$ARCH"
+	$AWS "$@" 2>&1 | tr -d '\r' | sed '/^$/d' | tee -a "$ARCH"
+}
+nota() { echo "# $*" | tee -a "$ARCH"; }
+http() { # petición sin credenciales: línea de estado, tipo de contenido y cuerpo
+	curl -s -i "$1" | tr -d '\r' | awk 'NR==1{print;next} /^$/{c=1;next} c && !/^<\?xml/{print;next} tolower($0)~/^content-type/{print}' | tee -a "$ARCH"
+}
+anonimo() {
+	local u="$BASE/${1:-prueba.txt}"
+	echo "\$ curl -i \"$u\"    (sin credenciales)" | tee -a "$ARCH"
+	http "$u"
+}
+prefirmada() {
+	echo "\$ curl -i \"<dirección prefirmada>\"" | tee -a "$ARCH"
+	http "$PRE"
+}
+politica_ip() { # $1: IP, $2: recurso dentro del bucket, $3: Sid, $4: archivo de salida
+	cat >"$4" <<JSON
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -56,30 +72,32 @@ politica_ip() {  # $1: IP, $2: recurso dentro del bucket, $3: Sid, $4: archivo d
 JSON
 }
 auditar() {
-  paso "$1" "$2"
-  echo "\$ bash auditar_buckets.sh $BUCKET $CONTROL" | tee -a "$ARCH"
-  AWS="$AWS" bash "$DIR/auditar_buckets.sh" "$BUCKET" "$CONTROL" 2>&1 | tr -d '\r' | tee -a "$ARCH"
+	paso "$1" "$2"
+	echo "\$ bash auditar_buckets.sh $BUCKET $CONTROL" | tee -a "$ARCH"
+	AWS="$AWS" bash "$DIR/auditar_buckets.sh" "$BUCKET" "$CONTROL" 2>&1 | tr -d '\r' | tee -a "$ARCH"
 }
-vaciar() {  # borra todas las versiones y marcas de borrado de un bucket, dejando constancia de cada orden
-  local b="$1" q k v
-  for q in Versions DeleteMarkers; do
-    $AWS s3api list-object-versions --bucket "$b" --query "$q[].[Key,VersionId]" --output text 2>/dev/null | tr -d '\r' |
-    while IFS=$'\t' read -r k v; do
-      [ -z "$k" ] || [ "$k" = None ] && continue
-      echo "\$ aws s3api delete-object --bucket $b --key $k --version-id $v" | tee -a "$ARCH"
-      $AWS s3api delete-object --bucket "$b" --key "$k" --version-id "$v" >/dev/null 2>>"$ARCH"
-    done
-  done
+vaciar() { # borra todas las versiones y marcas de borrado de un bucket, dejando constancia de cada orden
+	local b="$1" q k v
+	for q in Versions DeleteMarkers; do
+		$AWS s3api list-object-versions --bucket "$b" --query "$q[].[Key,VersionId]" --output text 2>/dev/null | tr -d '\r' |
+			while IFS=$'\t' read -r k v; do
+				[ -z "$k" ] || [ "$k" = None ] && continue
+				echo "\$ aws s3api delete-object --bucket $b --key $k --version-id $v" | tee -a "$ARCH"
+				$AWS s3api delete-object --bucket "$b" --key "$k" --version-id "$v" >/dev/null 2>>"$ARCH"
+			done
+	done
 }
-emergencia() {  # se ejecuta siempre al salir: si quedó algún bucket, lo vacía y lo borra
-  local b
-  for b in "$BUCKET" "$CONTROL"; do
-    if $AWS s3api head-bucket --bucket "$b" >/dev/null 2>&1; then
-      echo "Limpieza de emergencia: $b" >&2
-      ARCH=/dev/null; vaciar "$b"; $AWS s3api delete-bucket --bucket "$b" >&2
-    fi
-  done
-  rm -rf "$TMP"
+emergencia() { # se ejecuta siempre al salir: si quedó algún bucket, lo vacía y lo borra
+	local b
+	for b in "$BUCKET" "$CONTROL"; do
+		if $AWS s3api head-bucket --bucket "$b" >/dev/null 2>&1; then
+			echo "Limpieza de emergencia: $b" >&2
+			ARCH=/dev/null
+			vaciar "$b"
+			$AWS s3api delete-bucket --bucket "$b" >&2
+		fi
+	done
+	rm -rf "$TMP"
 }
 trap emergencia EXIT
 
@@ -95,10 +113,10 @@ nota "Configuración con la que nace el bucket, sin haber ajustado nada:"
 cmd s3api get-public-access-block --bucket "$BUCKET" --output json
 cmd s3api get-bucket-ownership-controls --bucket "$BUCKET" --output json
 cmd s3api get-bucket-encryption --bucket "$BUCKET" --output json \
-    --query "ServerSideEncryptionConfiguration.Rules[0].ApplyServerSideEncryptionByDefault"
+	--query "ServerSideEncryptionConfiguration.Rules[0].ApplyServerSideEncryptionByDefault"
 
 paso 02_subir_archivo "PASO 2. Subir el archivo de prueba"
-printf 'Este es un archivo público de laboratorio.\nNo contiene información sensible.\n' > "$TMP/prueba.txt"
+printf 'Este es un archivo público de laboratorio.\nNo contiene información sensible.\n' >"$TMP/prueba.txt"
 cmd s3 cp "$TMP/prueba.txt" "s3://$BUCKET/prueba.txt" --no-progress
 cmd s3 ls "s3://$BUCKET/"
 
@@ -107,7 +125,7 @@ anonimo
 
 paso 05_politica_publica "PASOS 4 y 5. Política PublicReadGetObject de la guía, con el bloqueo activo"
 nota "El bloqueo de acceso público se mantiene. Se aplica la política de la guía tal cual:"
-cat > "$TMP/politica_publica.json" <<JSON
+cat >"$TMP/politica_publica.json" <<JSON
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -121,7 +139,7 @@ cat > "$TMP/politica_publica.json" <<JSON
   ]
 }
 JSON
-tee -a "$ARCH" < "$TMP/politica_publica.json"
+tee -a "$ARCH" <"$TMP/politica_publica.json"
 cmd s3api put-bucket-policy --bucket "$BUCKET" --policy "file://$TMP/politica_publica.json"
 anonimo
 
@@ -153,8 +171,8 @@ cmd s3api get-public-access-block --bucket "$BUCKET" --output json
 anonimo
 
 paso 10_alcance_minimo "PRÁCTICA ADICIONAL. Publicar solo una carpeta"
-printf 'Aviso público de la práctica.\n' > "$TMP/aviso.txt"
-printf 'Listado ficticio de clientes para la práctica.\n' > "$TMP/clientes.txt"
+printf 'Aviso público de la práctica.\n' >"$TMP/aviso.txt"
+printf 'Listado ficticio de clientes para la práctica.\n' >"$TMP/clientes.txt"
 cmd s3 cp "$TMP/aviso.txt" "s3://$BUCKET/publico/aviso.txt" --no-progress
 cmd s3 cp "$TMP/clientes.txt" "s3://$BUCKET/privado/clientes.txt" --no-progress
 politica_ip "$IP" "publico/*" "LecturaSoloCarpetaPublica" "$TMP/politica_carpeta.json"
@@ -177,34 +195,34 @@ prefirmada
 
 paso 12_cifrado_versionado "PRÁCTICA ADICIONAL. Cifrado por defecto y versionado"
 cmd s3api put-bucket-encryption --bucket "$BUCKET" --server-side-encryption-configuration \
-    '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"},"BucketKeyEnabled":true}]}'
+	'{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"},"BucketKeyEnabled":true}]}'
 cmd s3api get-bucket-encryption --bucket "$BUCKET" --output json
 cmd s3api put-bucket-versioning --bucket "$BUCKET" --versioning-configuration Status=Enabled
 cmd s3api get-bucket-versioning --bucket "$BUCKET" --output json
 nota "Prueba de integridad: se sobrescribe prueba.txt por error y después se borra."
-printf 'Contenido sustituido por error.\n' > "$TMP/prueba_v2.txt"
+printf 'Contenido sustituido por error.\n' >"$TMP/prueba_v2.txt"
 cmd s3 cp "$TMP/prueba_v2.txt" "s3://$BUCKET/prueba.txt" --no-progress
 cmd s3 rm "s3://$BUCKET/prueba.txt"
 cmd s3api list-object-versions --bucket "$BUCKET" --prefix prueba.txt --output table \
-    --query "[Versions[].[VersionId,IsLatest,Size], DeleteMarkers[].[VersionId,IsLatest,'marca de borrado']][]"
+	--query "[Versions[].[VersionId,IsLatest,Size], DeleteMarkers[].[VersionId,IsLatest,'marca de borrado']][]"
 nota "Recuperación: la versión original sigue guardada y se restaura como actual."
 cmd s3api copy-object --bucket "$BUCKET" --key prueba.txt --copy-source "$BUCKET/prueba.txt?versionId=null" \
-    --query "CopyObjectResult.LastModified" --output text
+	--query "CopyObjectResult.LastModified" --output text
 cmd s3 cp "s3://$BUCKET/prueba.txt" -
 
 ARCH="$SALIDAS/11_url_prefirmada.txt"
-while [ $(( $(date +%s) - INICIO )) -lt 20 ]; do $AWS s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1; done
-nota "$(( $(date +%s) - INICIO )) s después de generarla (vence a los 15 s):"
+while [ $(($(date +%s) - INICIO)) -lt 20 ]; do $AWS s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1; done
+nota "$(($(date +%s) - INICIO)) s después de generarla (vence a los 15 s):"
 prefirmada
 
 auditar 13_auditoria_despues "PRÁCTICA ADICIONAL. Auditoría después de la corrección y del endurecimiento"
 
 paso 99_limpieza "LIMPIEZA. Borrar todas las versiones y los dos buckets"
 for b in "$BUCKET" "$CONTROL"; do
-  vaciar "$b"
-  cmd s3api delete-bucket --bucket "$b"
-  # S3 tarda unos segundos en propagar el borrado: se espera (hasta 60 s) antes de la comprobación final
-  t0=$(date +%s)
-  while $AWS s3api head-bucket --bucket "$b" >/dev/null 2>&1 && [ $(( $(date +%s) - t0 )) -lt 60 ]; do :; done
-  cmd s3api head-bucket --bucket "$b"
+	vaciar "$b"
+	cmd s3api delete-bucket --bucket "$b"
+	# S3 tarda unos segundos en propagar el borrado: se espera (hasta 60 s) antes de la comprobación final
+	t0=$(date +%s)
+	while $AWS s3api head-bucket --bucket "$b" >/dev/null 2>&1 && [ $(($(date +%s) - t0)) -lt 60 ]; do :; done
+	cmd s3api head-bucket --bucket "$b"
 done
